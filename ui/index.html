@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: hero:">
+<title>DotaPlayersInfo</title>
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<div id="home" hidden></div>
+<div id="shell" hidden>
+  <nav id="side" aria-label="Разделы"></nav>
+  <div id="body">
+    <header id="bar"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp"></p><div class="bar" id="db"></div></dialog>
+<div id="upd" hidden><span></span><button class="main" data-act="install">Перезапустить</button><button data-act="later">Позже</button></div>
+<div id="news" hidden><span></span><button class="main" data-act="news">Подробнее</button><button data-act="nonews">Закрыть</button></div>
+<div id="toast" aria-live="polite"></div>
+<script src="heroes.js"></script>
+<script src="app.js"></script>
+</body></html>

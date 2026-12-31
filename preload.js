@@ -1,0 +1,30 @@
+const { contextBridge, ipcRenderer } = require('electron');
+const call = (name, ...a) => ipcRenderer.invoke(name, ...a).then(r => { if (!r.ok) throw new Error(r.error); return r.value; });
+contextBridge.exposeInMainWorld('api', {
+  load: () => call('load'),
+  save: data => call('save', data),
+  templates: () => call('templates'),
+  saveTemplates: list => call('templates-save', list),
+  ranks: () => call('ranks'),
+  info: () => call('info'),
+  folder: () => call('folder'),
+  exportFile: data => call('export', data),
+  importFile: () => call('import'),
+  dirty: v => ipcRenderer.send('dirty', v),
+  quit: () => ipcRenderer.send('quit'),
+  shareState: () => call('share-state'),
+  shareMode: m => call('share-mode', m),
+  shareCheck: () => call('share-check'),
+  shareConnect: k => call('share-connect', k),
+  shareDisconnect: () => call('share-disconnect'),
+  sharePublish: (body, force) => call('share-publish', body, force),
+  shareAdopt: () => call('share-adopt'),
+  onShared: fn => ipcRenderer.on('shared', (e, s) => fn(s)),
+  link: k => call('link', k),
+  updateState: () => call('update-state'),
+  updateCheck: () => call('update-check'),
+  updateInstall: () => ipcRenderer.send('update-install'),
+  onUpdate: fn => ipcRenderer.on('update', (e, s) => fn(s)),
+  onClosing: fn => ipcRenderer.on('closing', () => fn()),
+  onBack: fn => ipcRenderer.on('back', () => fn())
+});

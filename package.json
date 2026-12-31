@@ -1,0 +1,68 @@
+{
+ "name": "DotaPlayersInfo",
+ "productName": "DotaPlayersInfo",
+ "version": "1.3.4",
+ "description": "Досье игроков для закрытых игр по Dota 2",
+ "author": "ToryBelore",
+ "main": "main.js",
+ "private": true,
+ "scripts": {
+  "start": "electron .",
+  "test": "node --test",
+  "dist": "electron-builder --win --publish never"
+ },
+ "devDependencies": {
+  "electron": "^45.8.2",
+  "electron-builder": "^26.18.0"
+ },
+ "build": {
+  "appId": "com.torybelore.dotaplayersinfo",
+  "productName": "DotaPlayersInfo",
+  "electronLanguages": [
+   "ru",
+   "en-US"
+  ],
+  "files": [
+   "main.js",
+   "db.js",
+   "updates.js",
+   "ranks.js",
+   "heroes.js",
+   "share.js",
+   "preload.js",
+   "ui/**",
+   "build/icon.png"
+  ],
+  "directories": {
+   "output": "dist"
+  },
+  "win": {
+   "target": [
+    "nsis"
+   ],
+   "icon": "build/icon.ico",
+   "executableName": "DotaPlayersInfo"
+  },
+  "nsis": {
+   "guid": "6b48ffb8-7354-5dd2-8b7e-c76f495ced16",
+   "artifactName": "DotaPlayersInfo-Setup-${version}.${ext}",
+   "oneClick": true,
+   "perMachine": false,
+   "createDesktopShortcut": true,
+   "shortcutName": "DotaPlayersInfo",
+   "deleteAppDataOnUninstall": false
+  },
+  "publish": {
+   "provider": "github",
+   "releaseType": "release"
+  }
+ },
+ "dependencies": {
+  "electron-updater": "^6.8.11"
+ },
+ "overrides": {
+  "electron-updater": {
+   "semver": "^7.8.6"
+  }
+ }
+}
